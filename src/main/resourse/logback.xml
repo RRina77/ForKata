@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?> <!-- --> <!-- файл формата xml -->
+
+<configuration> <!-- == body -->
+    <appender name="console"
+            class="ch.qos.logback.core.ConsoleAppender"> <!-- место где будут логи - в консоли-->
+
+        <encoder>
+            <pattern>
+                %d{yyyy-MM-dd} %-5level %logger{36} - %msg%n <!-- время(год, месяц, день)/5 уровень логирования/имя класса/сообщение -->
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="DEBUG">
+        <appender-ref ref="console"/>
+    </root>
+</configuration>
