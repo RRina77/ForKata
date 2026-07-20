@@ -32,9 +32,9 @@ public class UserDaoJDBCImpl implements UserDao {
                 Statement statement = connection.createStatement();
         ){
             statement.executeUpdate(strCreateUserTable);
-            logger.info("Таблица user создана.");
+            logger.info("Таблица users создана.");
         } catch (SQLException e) {
-            logger.error("Произошла ошибка, таблица user не создана.", e);
+            logger.error("Произошла ошибка, таблица users не создана.", e);
             throw new RuntimeException(e);
         }
 
@@ -51,9 +51,9 @@ public class UserDaoJDBCImpl implements UserDao {
                 Statement statement = connection.createStatement();
         ){
             statement.executeUpdate(strDropUsersTable);
-            logger.info("Таблица user удалена полностью.");
+            logger.info("Таблица users удалена полностью.");
         } catch (SQLException e) {
-            logger.error("Произошла ошибка, таблица user не удалена.", e);
+            logger.error("Произошла ошибка, таблица users не удалена.", e);
             throw new RuntimeException(e);
 
         }
@@ -115,6 +115,7 @@ public class UserDaoJDBCImpl implements UserDao {
 
             while (result.next()){
                 list.add(new User(
+                        result.getLong("id"),
                         result.getString("first_name"),
                         result.getString("last_name"),
                         result.getByte("age"))
@@ -138,9 +139,9 @@ public class UserDaoJDBCImpl implements UserDao {
                 Statement statement = connection.createStatement();
                 ){
             statement.executeUpdate(strCleanUsersTable);
-            logger.info("Таблица user очищена полностью");
+            logger.info("Таблица users очищена полностью");
         } catch (SQLException e) {
-            logger.error("Произошла ошибка, таблица user не очищена", e);
+            logger.error("Произошла ошибка, таблица users не очищена", e);
             throw new RuntimeException(e);
         }
     }

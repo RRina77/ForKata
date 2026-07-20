@@ -1,35 +1,38 @@
 package jm.task.core.jdbc;
 
-import jm.task.core.jdbc.dao.UserDao;
-import jm.task.core.jdbc.dao.UserDaoJDBCImpl;
+import jm.task.core.jdbc.model.User;
+import jm.task.core.jdbc.service.UserService;
+import jm.task.core.jdbc.service.UserServiceImpl;
 
-import java.sql.Connection;
-import java.sql.Driver;
-import java.sql.DriverManager;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        UserDao userDao = new UserDaoJDBCImpl();
+        UserService userService = new UserServiceImpl();
 
-        userDao.createUsersTable();
+        userService.createUsersTable();
 
-        userDao.saveUser("Alex", "Voronov", (byte) 23);
+        userService.saveUser("Alex", "Voronov", (byte) 23);
         System.out.println("User Alex Voronov создан");
 
-        userDao.saveUser("Victor", "Ivanov", (byte) 21);
+        userService.saveUser("Victor", "Ivanov", (byte) 21);
         System.out.println("User Victor Ivanov создан");
 
-        userDao.saveUser("Max", "Lavrov", (byte) 34);
+        userService.saveUser("Max", "Lavrov", (byte) 34);
         System.out.println("User Max Lavrov создан");
 
-        userDao.saveUser("Vorew", "Ywerwor", (byte) 19);
+        userService.saveUser("Vorew", "Ywerwor", (byte) 19);
         System.out.println("User Vorew Ywerwor создан");
 
-        userDao.removeUserById(3);
+        userService.removeUserById(3);
 
-        userDao.getAllUsers();
+        List<User> users = userService.getAllUsers();
 
-        userDao.dropUsersTable();
+        for (User user : users) {
+            System.out.println(user);
+        }
+
+        userService.dropUsersTable();
 
     }
 }
