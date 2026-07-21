@@ -20,17 +20,17 @@ public class UserDaoJDBCImpl implements UserDao {
     @Override
     public void createUsersTable() {
         String strCreateUserTable;
-        strCreateUserTable= """
+        strCreateUserTable = """
                 CREATE TABLE IF NOT EXISTS users (
                 id BIGINT AUTO_INCREMENT PRIMARY KEY, 
                 first_name VARCHAR(255), 
                 last_name VARCHAR(255), 
                 age TINYINT)""";
 
-        try(
+        try (
                 Connection connection = Util.getConnection();
                 Statement statement = connection.createStatement();
-        ){
+        ) {
             statement.executeUpdate(strCreateUserTable);
             logger.info("Таблица users создана.");
         } catch (SQLException e) {
@@ -46,10 +46,10 @@ public class UserDaoJDBCImpl implements UserDao {
         String strDropUsersTable = """
                 DROP TABLE IF EXISTS users
                 """;
-        try(
+        try (
                 Connection connection = Util.getConnection();
                 Statement statement = connection.createStatement();
-        ){
+        ) {
             statement.executeUpdate(strDropUsersTable);
             logger.info("Таблица users удалена полностью.");
         } catch (SQLException e) {
@@ -66,10 +66,10 @@ public class UserDaoJDBCImpl implements UserDao {
                 INSERT INTO users (first_name, last_name, age)
                 VALUES (?, ?, ?)
                 """;
-        try(
+        try (
                 Connection connection = Util.getConnection();
-               PreparedStatement statement = connection.prepareStatement(strSaveUser);
-                ){
+                PreparedStatement statement = connection.prepareStatement(strSaveUser);
+        ) {
             statement.setString(1, name);
             statement.setString(2, lastName);
             statement.setByte(3, age);
@@ -87,10 +87,10 @@ public class UserDaoJDBCImpl implements UserDao {
         String strRemoveUserById = """
                 DELETE FROM users WHERE id = ?
                 """;
-        try(
+        try (
                 Connection connection = Util.getConnection();
                 PreparedStatement statement = connection.prepareStatement(strRemoveUserById);
-                ){
+        ) {
             statement.setLong(1, id);
             statement.executeUpdate();
             logger.info("Пользователь под №{} удален", id);
@@ -107,13 +107,13 @@ public class UserDaoJDBCImpl implements UserDao {
                 SELECT * FROM users
                 """;
         List<User> list = new ArrayList<>();
-        try(
+        try (
                 Connection connection = Util.getConnection();
                 Statement statement = connection.createStatement();
                 ResultSet result = statement.executeQuery(strGetAllUsers);
-                ) {
+        ) {
 
-            while (result.next()){
+            while (result.next()) {
                 list.add(new User(
                         result.getLong("id"),
                         result.getString("first_name"),
@@ -134,10 +134,10 @@ public class UserDaoJDBCImpl implements UserDao {
     public void cleanUsersTable() {
         String strCleanUsersTable = "TRUNCATE TABLE users";
 
-        try(
+        try (
                 Connection connection = Util.getConnection();
                 Statement statement = connection.createStatement();
-                ){
+        ) {
             statement.executeUpdate(strCleanUsersTable);
             logger.info("Таблица users очищена полностью");
         } catch (SQLException e) {
